@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tính Khối Lượng Bu Lông Hệ Mét (M3 - M48)</title>
+  <link rel="stylesheet" href="phong_cach.css" />
+</head>
+<body>
+  <header class="tieu-de-trang">
+    <div class="khung-chinh">
+      <h1>Tính Khối Lượng Bu Lông Hệ Mét</h1>
+      <p class="mo-ta-ngan">Chuẩn DIN 933 / DIN 934 / DIN 125 (M3 &rarr; M48) &bull; Dùng trên điện thoại &amp; máy tính</p>
+    </div>
+  </header>
+
+  <main class="khung-chinh bo-cuc-hai-cot">
+    <!-- Cột 1: Form tính nhanh -->
+    <section class="the-noi-dung" aria-label="Bảng nhập thông số tính bu lông">
+      <div class="nhom-tab" role="tablist" aria-label="Chọn loại bu lông">
+        <button type="button" class="nut-tab dang-chon" data-loai="bulong" role="tab" aria-selected="true">
+          Bu lông lục giác
+        </button>
+        <button type="button" class="nut-tab" data-loai="bulong_mong" role="tab" aria-selected="false">
+          Bu lông móng
+        </button>
+      </div>
+
+      <p id="ghiChuCheDo" class="ghi-chu">
+        Nếu chỉ tính đai ốc hoặc đệm phẳng thì để trống ô <strong>L</strong>.
+      </p>
+
+      <form id="formTinhBuLong" class="luoi-nhap-lieu" autocomplete="off">
+        <div class="truong-nhap">
+          <label for="nhapSizeM">Cỡ ren (M)</label>
+          <input id="nhapSizeM" type="text" inputmode="numeric" list="danhSachSizeM" placeholder="VD: 24 hoặc M24" value="24" />
+          <datalist id="danhSachSizeM"></datalist>
+        </div>
+
+        <div class="truong-nhap">
+          <label for="chonVatLieu">Vật liệu</label>
+          <select id="chonVatLieu">
+            <option value="7.85">Thép carbon (7.85 g/cm³)</option>
+            <option value="7.93">Inox 304 (7.93 g/cm³)</option>
+            <option value="7.98">Inox 316 (7.98 g/cm³)</option>
+          </select>
+        </div>
+
+        <div class="truong-nhap ca-dong">
+          <label id="nhanChieuDai" for="nhapChieuDaiL">Chiều dài L (mm)</label>
+          <input id="nhapChieuDaiL" type="number" min="0" step="1" inputmode="decimal" placeholder="VD: 80 (bỏ trống nếu chỉ tính đai/đệm)" value="80" />
+        </div>
+
+        <div class="truong-nhap">
+          <label for="nhapSlDai">SL đai / bộ</label>
+          <input id="nhapSlDai" type="number" min="0" step="1" inputmode="numeric" value="2" />
+        </div>
+
+        <div class="truong-nhap">
+          <label for="nhapSlDem">SL đệm / bộ</label>
+          <input id="nhapSlDem" type="number" min="0" step="1" inputmode="numeric" value="2" />
+        </div>
+
+        <div class="truong-nhap ca-dong">
+          <label for="nhapSlBo">Số lượng (bộ)</label>
+          <input id="nhapSlBo" type="number" min="1" step="1" inputmode="numeric" value="1" />
+        </div>
+      </form>
+
+      <div class="khung-ket-qua" aria-live="polite">
+        <div class="o-ket-qua chinh">
+          <span class="nhan-ket-qua">Tổng khối lượng</span>
+          <strong id="ketQuaKl" class="gia-tri-ket-qua">0.00 kg</strong>
+        </div>
+        <div class="o-ket-qua">
+          <span class="nhan-ket-qua">Cỡ Clê (mm)</span>
+          <strong id="ketQuaCle" class="gia-tri-ket-qua">36</strong>
+        </div>
+      </div>
+
+      <p id="chiTietThanhPhan" class="chi-tiet-nho"></p>
+
+      <div class="hang-nut-hanh-dong">
+        <button type="button" id="nutThemBangKe" class="nut nut-chinh">
+          + Thêm vào bảng kê
+        </button>
+      </div>
+    </section>
+
+    <!-- Cột 2: Bảng kê tổng hợp -->
+    <section class="the-noi-dung" aria-label="Bảng kê tổng hợp khối lượng">
+      <div class="dau-bang-ke">
+        <div>
+          <h2>Bảng kê tổng hợp</h2>
+          <p class="chi-tiet-nho">Tự động lưu trên trình duyệt</p>
+        </div>
+        <div class="tong-hop-nhanh">
+          <span>Tổng cộng:</span>
+          <strong id="tongKhoiLuongBangKe">0.00 kg</strong>
+        </div>
+      </div>
+
+      <div class="khung-cuon-bang">
+        <table class="bang-du-lieu">
+          <thead>
+            <tr>
+              <th>Loại</th>
+              <th>M</th>
+              <th>L</th>
+              <th>Đai</th>
+              <th>Đệm</th>
+              <th>Bộ</th>
+              <th>KL (kg)</th>
+              <th>Clê</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="thanBangKe">
+            <tr>
+              <td colspan="9" class="dong-trong">Chưa có hạng mục nào. Hãy bấm "+ Thêm vào bảng kê".</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hang-nut-hanh-dong hai-nut">
+        <button type="button" id="nutXuatCsv" class="nut nut-phu">Xuất CSV (Excel)</button>
+        <button type="button" id="nutXoaTatCa" class="nut nut-canh-bao">Xóa bảng kê</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="xu_ly_bu_long.js"></script>
+</body>
+</html>

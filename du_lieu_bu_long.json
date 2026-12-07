@@ -1,0 +1,41 @@
+{
+  "mo_ta": "Thư viện thông số khối lượng bu lông lục giác ngoài ren suốt (DIN 933), đai ốc (DIN 934) và đệm phẳng (DIN 125) hệ mét từ M3 đến M48 (vật liệu thép carbon, khối lượng riêng 7.85 g/cm3).",
+  "khoi_luong_rieng_g_cm3": 7.85,
+  "don_vi_tinh": {
+    "M": "mm (đường kính danh nghĩa)",
+    "P": "mm (bước ren thô tiêu chuẩn)",
+    "cle": "mm (cỡ cờ lê / chiều rộng giác s)",
+    "k": "mm (chiều cao đầu bu lông DIN 933)",
+    "m_dai": "mm (chiều cao đai ốc DIN 934)",
+    "d1_dem": "mm (đường kính trong đệm phẳng DIN 125)",
+    "d2_dem": "mm (đường kính ngoài đệm phẳng DIN 125)",
+    "h_dem": "mm (chiều dày đệm phẳng DIN 125)",
+    "kl_dau_kg": "kg (khối lượng phần đầu lục giác bu lông)",
+    "kl_1mm_than_kg": "kg/mm (khối lượng trên 1 mm chiều dài thân ren)",
+    "kl_dai_oc_kg": "kg (khối lượng 1 đai ốc DIN 934)",
+    "kl_dem_phang_kg": "kg (khối lượng 1 đệm phẳng DIN 125)"
+  },
+  "danh_sach_size": [
+    {"M": 3,  "P": 0.50, "cle": 5.5, "k": 2.0,  "m_dai": 2.4,  "d1_dem": 3.2,  "d2_dem": 7.0,  "h_dem": 0.5},
+    {"M": 4,  "P": 0.70, "cle": 7.0, "k": 2.8,  "m_dai": 3.2,  "d1_dem": 4.3,  "d2_dem": 9.0,  "h_dem": 0.8},
+    {"M": 5,  "P": 0.80, "cle": 8.0, "k": 3.5,  "m_dai": 4.0,  "d1_dem": 5.3,  "d2_dem": 10.0, "h_dem": 1.0},
+    {"M": 6,  "P": 1.00, "cle": 10,  "k": 4.0,  "m_dai": 5.0,  "d1_dem": 6.4,  "d2_dem": 12.0, "h_dem": 1.6},
+    {"M": 8,  "P": 1.25, "cle": 13,  "k": 5.3,  "m_dai": 6.5,  "d1_dem": 8.4,  "d2_dem": 16.0, "h_dem": 1.6},
+    {"M": 10, "P": 1.50, "cle": 17,  "k": 6.4,  "m_dai": 8.0,  "d1_dem": 10.5, "d2_dem": 20.0, "h_dem": 2.0},
+    {"M": 12, "P": 1.75, "cle": 19,  "k": 7.5,  "m_dai": 10.0, "d1_dem": 13.0, "d2_dem": 24.0, "h_dem": 2.5},
+    {"M": 14, "P": 2.00, "cle": 22,  "k": 8.8,  "m_dai": 11.0, "d1_dem": 15.0, "d2_dem": 28.0, "h_dem": 2.5},
+    {"M": 16, "P": 2.00, "cle": 24,  "k": 10.0, "m_dai": 13.0, "d1_dem": 17.0, "d2_dem": 30.0, "h_dem": 3.0},
+    {"M": 18, "P": 2.50, "cle": 27,  "k": 11.5, "m_dai": 15.0, "d1_dem": 19.0, "d2_dem": 34.0, "h_dem": 3.0},
+    {"M": 20, "P": 2.50, "cle": 30,  "k": 12.5, "m_dai": 16.0, "d1_dem": 21.0, "d2_dem": 37.0, "h_dem": 3.0},
+    {"M": 22, "P": 2.50, "cle": 32,  "k": 14.0, "m_dai": 18.0, "d1_dem": 23.0, "d2_dem": 39.0, "h_dem": 3.0},
+    {"M": 24, "P": 3.00, "cle": 36,  "k": 15.0, "m_dai": 19.0, "d1_dem": 25.0, "d2_dem": 44.0, "h_dem": 4.0},
+    {"M": 27, "P": 3.00, "cle": 41,  "k": 17.0, "m_dai": 22.0, "d1_dem": 28.0, "d2_dem": 50.0, "h_dem": 4.0},
+    {"M": 30, "P": 3.50, "cle": 46,  "k": 18.7, "m_dai": 24.0, "d1_dem": 31.0, "d2_dem": 56.0, "h_dem": 4.0},
+    {"M": 33, "P": 3.50, "cle": 50,  "k": 21.0, "m_dai": 26.0, "d1_dem": 34.0, "d2_dem": 60.0, "h_dem": 5.0},
+    {"M": 36, "P": 4.00, "cle": 55,  "k": 22.5, "m_dai": 29.0, "d1_dem": 37.0, "d2_dem": 66.0, "h_dem": 5.0},
+    {"M": 39, "P": 4.00, "cle": 60,  "k": 25.0, "m_dai": 31.0, "d1_dem": 40.0, "d2_dem": 72.0, "h_dem": 6.0},
+    {"M": 42, "P": 4.50, "cle": 65,  "k": 26.0, "m_dai": 34.0, "d1_dem": 43.0, "d2_dem": 78.0, "h_dem": 7.0},
+    {"M": 45, "P": 4.50, "cle": 70,  "k": 28.0, "m_dai": 36.0, "d1_dem": 46.0, "d2_dem": 85.0, "h_dem": 7.0},
+    {"M": 48, "P": 5.00, "cle": 75,  "k": 30.0, "m_dai": 38.0, "d1_dem": 50.0, "d2_dem": 92.0, "h_dem": 8.0}
+  ]
+}

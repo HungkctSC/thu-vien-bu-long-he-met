@@ -50,6 +50,8 @@ def tinh_thong_so_ky_thuat(muc: dict, rho_g_cm3: float = 7.85) -> dict:
     return {
         "M": d,
         "cle": s,
+        "day_mu_k": k,
+        "day_dai_m": m_dai,
         "kl_dau_kg": round(kl_dau_kg, 6),
         "kl_1mm_than_kg": round(kl_1mm_than_kg, 7),
         "kl_dai_oc_kg": round(kl_dai_oc_kg, 6),
@@ -116,19 +118,19 @@ def _tao_sheet_tinh_toan(
     mau_xanh_duong_nhat = PatternFill("solid", fgColor="9BC2E6")
     can_giua = Alignment(horizontal="center", vertical="center")
 
-    ws.merge_cells("A1:G1")
+    ws.merge_cells("A1:I1")
     ws["A1"] = tieu_de_chinh
     ws["A1"].font = Font(name="Times New Roman", size=14, bold=True)
     ws["A1"].alignment = can_giua
     ws["A1"].fill = mau_xanh_ngoc
 
-    ws.merge_cells("A2:G2")
+    ws.merge_cells("A2:I2")
     ws["A2"] = tieu_de_phu
     ws["A2"].font = Font(name="Times New Roman", size=11, italic=True)
     ws["A2"].alignment = can_giua
     ws["A2"].fill = mau_xanh_ngoc
 
-    headers = ["M", "L", "SL đai/bộ", "SL đệm/bộ", "SL bộ", "KL (kg)", "Clê"]
+    headers = ["M", "L", "SL đai/bộ", "SL đệm/bộ", "SL bộ", "KL (kg)", "Clê", "Dày mũ k (mm)", "Dày đai m (mm)"]
     for idx, tieu_de in enumerate(headers, start=1):
         cell = ws.cell(row=3, column=idx, value=tieu_de)
         cell.font = Font(name="Times New Roman", size=11, bold=True)
@@ -136,7 +138,7 @@ def _tao_sheet_tinh_toan(
         cell.fill = mau_cam_nhat
         cell.border = khung_tieu_de
 
-    vung_tra = f"ThuVienDIN!$A$2:$F${so_dong_thu_vien}"
+    vung_tra = f"ThuVienDIN!$A$2:$H${so_dong_thu_vien}"
 
     for r in range(4, 54):
         mau_index = r - 4
@@ -158,8 +160,14 @@ def _tao_sheet_tinh_toan(
         )
         ws.cell(row=r, column=6, value=cong_thuc_kl)
         ws.cell(row=r, column=7, value=f'=IF(A{r}="","",VLOOKUP(A{r},{vung_tra},2,FALSE))')
+        ws.cell(
+            row=r,
+            column=8,
+            value=f'=IF(A{r}="","",VLOOKUP(A{r},{vung_tra},7,FALSE))' if co_dau_bu_long else f'=IF(A{r}="","","-")',
+        )
+        ws.cell(row=r, column=9, value=f'=IF(A{r}="","",VLOOKUP(A{r},{vung_tra},8,FALSE))')
 
-        for c in range(1, 8):
+        for c in range(1, 10):
             cell = ws.cell(row=r, column=c)
             cell.alignment = can_giua
             cell.border = khung_du_lieu
@@ -171,7 +179,7 @@ def _tao_sheet_tinh_toan(
                 cell.fill = mau_xanh_la_nhat
                 cell.font = Font(name="Times New Roman", size=11)
 
-    for idx, w in enumerate([10, 10, 14, 15, 10, 13, 10], start=1):
+    for idx, w in enumerate([10, 10, 14, 15, 10, 13, 10, 16, 16], start=1):
         ws.column_dimensions[get_column_letter(idx)].width = w
 
 
@@ -225,6 +233,8 @@ def tao_file_excel(duong_dan_xuat: Path = DUONG_DAN_EXCEL) -> None:
         "KL 1mm thân ren (kg/mm)",
         "KL 1 đai ốc (kg)",
         "KL 1 đệm phẳng (kg)",
+        "Dày mũ k (mm)",
+        "Dày đai ốc m (mm)",
     ]
     for idx, tieu_de in enumerate(headers_tv, start=1):
         cell = ws_tv.cell(row=1, column=idx, value=tieu_de)
@@ -242,6 +252,8 @@ def tao_file_excel(duong_dan_xuat: Path = DUONG_DAN_EXCEL) -> None:
             ts["kl_1mm_than_kg"],
             ts["kl_dai_oc_kg"],
             ts["kl_dem_phang_kg"],
+            ts["day_mu_k"],
+            ts["day_dai_m"],
         ]
         for col_idx, val in enumerate(gia_tri, start=1):
             cell = ws_tv.cell(row=row_idx, column=col_idx, value=val)
@@ -249,7 +261,7 @@ def tao_file_excel(duong_dan_xuat: Path = DUONG_DAN_EXCEL) -> None:
             cell.alignment = can_giua
             cell.border = khung_tieu_de
 
-    for idx, w in enumerate([8, 12, 22, 26, 18, 22], start=1):
+    for idx, w in enumerate([8, 12, 22, 26, 18, 22, 16, 18], start=1):
         ws_tv.column_dimensions[get_column_letter(idx)].width = w
 
     wb.save(duong_dan_xuat)

@@ -42,6 +42,8 @@ for (const muc of DANH_SACH_DIN) {
   THU_VIEN_THEO_M.set(muc.M, {
     M: muc.M,
     cle: muc.cle,
+    dayMu: muc.k,
+    dayDai: muc.m_dai,
     klDauKg: 0.95 * dienTichLucGiac * muc.k * heSoKg,
     kl1MmThanKg: dienTichThan * heSoKg,
     klDaiOcKg: 0.90 * (dienTichLucGiac - dienTichThan) * muc.m_dai * heSoKg,
@@ -64,6 +66,8 @@ const nhanChieuDai = document.getElementById("nhanChieuDai");
 const ghiChuCheDo = document.getElementById("ghiChuCheDo");
 const ketQuaKl = document.getElementById("ketQuaKl");
 const ketQuaCle = document.getElementById("ketQuaCle");
+const ketQuaDayMu = document.getElementById("ketQuaDayMu");
+const ketQuaDayDai = document.getElementById("ketQuaDayDai");
 const chiTietThanhPhan = document.getElementById("chiTietThanhPhan");
 const thanBangKe = document.getElementById("thanBangKe");
 const tongKhoiLuongBangKe = document.getElementById("tongKhoiLuongBangKe");
@@ -128,6 +132,8 @@ function tinhKhoiLuongHienTai() {
     klDem,
     tongKl,
     cle: ts.cle,
+    dayMu: coDau ? ts.dayMu : null,
+    dayDai: ts.dayDai,
   };
 }
 
@@ -136,11 +142,15 @@ function capNhatHienThiTinhToan() {
   if (!kq) {
     ketQuaKl.textContent = "--";
     ketQuaCle.textContent = "--";
+    ketQuaDayMu.textContent = "--";
+    ketQuaDayDai.textContent = "--";
     chiTietThanhPhan.textContent = "Nhập cỡ ren hợp lệ từ M3 đến M48 (VD: 6, 8, 10, 12, 16, 20, 24, 30...).";
     return;
   }
   ketQuaKl.textContent = `${kq.tongKl.toFixed(2)} kg`;
   ketQuaCle.textContent = String(kq.cle);
+  ketQuaDayMu.textContent = kq.dayMu !== null ? String(kq.dayMu) : "-";
+  ketQuaDayDai.textContent = String(kq.dayDai);
   chiTietThanhPhan.textContent =
     `1 bộ gồm: Thân${kq.loai === "bulong" ? "+đầu" : ""} ${kq.klThanVaDau.toFixed(3)} kg | ` +
     `Đai ốc ${kq.klDai.toFixed(3)} kg | Đệm ${kq.klDem.toFixed(3)} kg`;
@@ -166,7 +176,7 @@ function luuBangKe() {
 function veBangKe() {
   if (bangKe.length === 0) {
     thanBangKe.innerHTML =
-      '<tr><td colspan="9" class="dong-trong">Chưa có hạng mục nào. Hãy bấm "+ Thêm vào bảng kê".</td></tr>';
+      '<tr><td colspan="11" class="dong-trong">Chưa có hạng mục nào. Hãy bấm "+ Thêm vào bảng kê".</td></tr>';
     tongKhoiLuongBangKe.textContent = "0.00 kg";
     return;
   }
@@ -175,6 +185,8 @@ function veBangKe() {
   thanBangKe.innerHTML = bangKe
     .map((dong, idx) => {
       tongKg += dong.tongKl;
+      const dayMuHienThi = dong.dayMu !== null && dong.dayMu !== undefined ? dong.dayMu : "-";
+      const dayDaiHienThi = dong.dayDai !== null && dong.dayDai !== undefined ? dong.dayDai : "-";
       return `
         <tr>
           <td>${dong.tenLoai}</td>
@@ -185,6 +197,8 @@ function veBangKe() {
           <td>${dong.slBo}</td>
           <td class="cot-kl">${dong.tongKl.toFixed(2)}</td>
           <td>${dong.cle}</td>
+          <td>${dayMuHienThi}</td>
+          <td>${dayDaiHienThi}</td>
           <td><button type="button" class="nut-xoa-dong" data-index="${idx}" title="Xóa dòng">&times;</button></td>
         </tr>
       `;
@@ -200,12 +214,25 @@ function xuatFileCsv() {
     return;
   }
 
-  const dongTieuDe = ["Loại", "M", "L (mm)", "SL đai/bộ", "SL đệm/bộ", "SL bộ", "KL (kg)", "Clê (mm)"];
+  const dongTieuDe = [
+    "Loại",
+    "M",
+    "L (mm)",
+    "SL đai/bộ",
+    "SL đệm/bộ",
+    "SL bộ",
+    "KL (kg)",
+    "Clê (mm)",
+    "Dày mũ k (mm)",
+    "Dày đai m (mm)",
+  ];
   const cacDong = [dongTieuDe.join(",")];
   let tongKg = 0;
 
   for (const dong of bangKe) {
     tongKg += dong.tongKl;
+    const dayMuCsv = dong.dayMu !== null && dong.dayMu !== undefined ? dong.dayMu : "-";
+    const dayDaiCsv = dong.dayDai !== null && dong.dayDai !== undefined ? dong.dayDai : "-";
     cacDong.push([
       `"${dong.tenLoai}"`,
       `M${dong.m}`,
@@ -215,9 +242,11 @@ function xuatFileCsv() {
       dong.slBo,
       dong.tongKl.toFixed(2),
       dong.cle,
+      dayMuCsv,
+      dayDaiCsv,
     ].join(","));
   }
-  cacDong.push(`"Tổng cộng",,,,,,${tongKg.toFixed(2)},`);
+  cacDong.push(`"Tổng cộng",,,,,,${tongKg.toFixed(2)},,,`);
 
   // Thêm UTF-8 BOM để Excel trên Windows hiển thị chuẩn tiếng Việt có dấu
   const noiDung = "\uFEFF" + cacDong.join("\r\n");
@@ -302,6 +331,8 @@ nutThemBangKe.addEventListener("click", () => {
     slBo: kq.slBo,
     tongKl: kq.tongKl,
     cle: kq.cle,
+    dayMu: kq.dayMu,
+    dayDai: kq.dayDai,
   });
   luuBangKe();
   veBangKe();
